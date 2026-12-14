@@ -4,6 +4,15 @@
 
 const POSTS = [
   {
+    file: "git 回滚提交.md",
+    title: "git 回滚提交",
+    date: "2026-10-28",
+    category: "tutorials",
+    desc: "git 回滚提交",
+    keywords: ["git", "回滚", "提交"],
+    cover: "https://img.1795857.xyz/file/博客/git回滚提交/Git提交回滚与查找指南.png"
+  },
+  {
     file: "EasyTier-NAS-部署手册.md",
     title: "飞牛端用frp中转EasyTier",
     date: "2026-10-28",
