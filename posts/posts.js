@@ -4,6 +4,15 @@
 
 const POSTS = [
   {
+    file: "线性代数笔记.md",
+    title: "线性代数笔记",
+    date: "2026-10-28",
+    category: "learning",
+    desc: "线性代数笔记",
+    keywords: ["线性代数", "笔记"],
+    cover: "https://img.1795857.xyz/file/博客/线性代数/线性代数笔记：矩阵与空间.png"
+  },
+  {
     file: "git 回滚提交.md",
     title: "git 回滚提交",
     date: "2026-10-28",
