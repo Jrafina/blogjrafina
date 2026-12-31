@@ -201,6 +201,110 @@
             });
     }
 
+    // ============== Image Lightbox (double-click preview) ==============
+    initImageLightbox();
+
+    function initImageLightbox() {
+        const container = document.getElementById('postContent');
+        if (!container) return;
+
+        let overlay = null;
+        let lightboxImg = null;
+        let activeSource = null;
+        let zoomed = false;
+        let prevBodyOverflow = '';
+
+        // 按原始长宽比计算尺寸，完整放入四周留白的区域内（小图最多放大 4 倍）
+        function fitImage() {
+            if (!activeSource || !lightboxImg) return;
+            const availW = window.innerWidth * 0.9;
+            const availH = window.innerHeight * 0.9;
+            const nw = activeSource.naturalWidth || activeSource.clientWidth || 1;
+            const nh = activeSource.naturalHeight || activeSource.clientHeight || 1;
+            const scale = Math.min(availW / nw, availH / nh, 4);
+            lightboxImg.style.width = (nw * scale) + 'px';
+            lightboxImg.style.height = (nh * scale) + 'px';
+        }
+
+        function resetZoom() {
+            zoomed = false;
+            if (lightboxImg) {
+                lightboxImg.classList.remove('is-zoomed');
+                lightboxImg.style.transformOrigin = 'center center';
+            }
+        }
+
+        function open(img) {
+            if (!overlay) {
+                overlay = document.createElement('div');
+                overlay.className = 'post-lightbox';
+                overlay.setAttribute('role', 'dialog');
+                overlay.setAttribute('aria-label', '图片预览');
+                lightboxImg = document.createElement('img');
+                lightboxImg.className = 'post-lightbox-img';
+                lightboxImg.draggable = false;
+                overlay.appendChild(lightboxImg);
+                document.body.appendChild(overlay);
+
+                // 点击图片外的遮罩空隙关闭
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) close();
+                });
+
+                // 图片区域内：第一次点击放大点击部位，再次点击恢复原大小
+                lightboxImg.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (!zoomed) {
+                        const rect = lightboxImg.getBoundingClientRect();
+                        const x = Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100));
+                        const y = Math.min(100, Math.max(0, ((e.clientY - rect.top) / rect.height) * 100));
+                        lightboxImg.style.transformOrigin = x + '% ' + y + '%';
+                        lightboxImg.classList.add('is-zoomed');
+                        zoomed = true;
+                    } else {
+                        resetZoom();
+                    }
+                });
+            }
+
+            activeSource = img;
+            resetZoom();
+            lightboxImg.src = img.currentSrc || img.src;
+            lightboxImg.alt = img.alt || '';
+            fitImage();
+            overlay.classList.add('open');
+            prevBodyOverflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function close() {
+            if (!overlay || !overlay.classList.contains('open')) return;
+            overlay.classList.remove('open');
+            resetZoom();
+            activeSource = null;
+            document.body.style.overflow = prevBodyOverflow;
+        }
+
+        // 事件委托：Markdown 与 HTML 文章异步渲染后都能生效
+        container.addEventListener('dblclick', (e) => {
+            const img = e.target.closest('img');
+            if (!img || !container.contains(img)) return;
+            e.preventDefault();
+            open(img);
+        });
+
+        window.addEventListener('resize', () => {
+            if (overlay && overlay.classList.contains('open')) {
+                resetZoom();
+                fitImage();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') close();
+        });
+    }
+
     // ============== Add Copy Buttons to Code Blocks ==============
     function addCopyButtons(container) {
         container.querySelectorAll('pre').forEach(pre => {

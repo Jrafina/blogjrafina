@@ -876,6 +876,40 @@ body::after {
     margin: 1em 0;
 }
 
+/* Post image lightbox (double-click preview) */
+.post-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.78);
+}
+
+.post-lightbox.open {
+    display: flex;
+}
+
+.post-lightbox-img {
+    display: block;
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    margin: 0;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.post-lightbox-img.is-zoomed {
+    transform: scale(2.5);
+    cursor: zoom-out;
+}
+
 /* KaTeX math overrides */
 .katex-display {
     overflow-x: auto;

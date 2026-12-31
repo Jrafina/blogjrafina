@@ -4,6 +4,15 @@
 
 const POSTS = [
   {
+    file: "机械设计基础期末总结.md",
+    title: "机械设计基础期末总结",
+    date: "2026-10-28",
+    category: "learning",
+    desc: "机械设计基础期末总结",
+    keywords: ["机械设计", "期末总结"],
+    cover: "https://img.1795857.xyz/file/博客/机械设计基础（期末复习）/机械设计基础-封面.png"
+  },
+  {
     file: "线性代数笔记.md",
     title: "线性代数笔记",
     date: "2026-10-28",
